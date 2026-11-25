@@ -1,0 +1,18 @@
+{
+  "name": "JGNE Power",
+  "short_name": "JGNE",
+  "description": "Cylindrical LFP and NCM cells in 18650 and 26650 formats, plus custom battery packs.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0A0F14",
+  "theme_color": "#0A0F14",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    }
+  ]
+}
