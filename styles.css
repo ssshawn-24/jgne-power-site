@@ -163,8 +163,9 @@ body.nav-locked{overflow:hidden}
 .hero__media img{filter:grayscale(0) contrast(1.02) saturate(1.2) brightness(1);transform:scale(1.05)}
 .js .hero.in .hero__media img{transform:scale(1);transition:transform 18s linear}
 .hero__veil{position:absolute;inset:0;background:
-  linear-gradient(180deg,rgba(10,15,20,.28) 0%,rgba(10,15,20,0) 36%,rgba(10,15,20,.2) 68%,rgba(10,15,20,.74) 100%),
-  radial-gradient(60% 55% at 10% 92%,rgba(255,90,31,.13),transparent 68%),
+  linear-gradient(90deg,rgba(10,15,20,.72) 0%,rgba(10,15,20,.42) 48%,rgba(10,15,20,.14) 100%),
+  linear-gradient(180deg,rgba(10,15,20,.36) 0%,rgba(10,15,20,.12) 34%,rgba(10,15,20,.44) 68%,rgba(10,15,20,.86) 100%),
+  radial-gradient(60% 55% at 10% 92%,rgba(255,90,31,.14),transparent 68%),
   radial-gradient(70% 65% at 88% 12%,rgba(52,126,170,.16),transparent 70%)}
 .hero__inner{position:relative;z-index:2;width:100%;max-width:var(--maxw);margin-inline:auto}
 .hero__eyebrow{display:flex;align-items:center;gap:16px;margin-bottom:clamp(24px,4vh,42px);font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:rgba(244,243,239,.85)}
@@ -193,8 +194,8 @@ body.nav-locked{overflow:hidden}
 .scene__media img{filter:grayscale(.08) contrast(1.03) saturate(1.12) brightness(.98);transform:scale(1.07)}
 .js .scene.in .scene__media img{transform:scale(1);transition:transform 16s linear}
 .scene__veil{position:absolute;inset:0;background:
-  linear-gradient(180deg,rgba(10,15,20,.4) 0%,rgba(10,15,20,0) 26%,rgba(10,15,20,.32) 70%,rgba(10,15,20,.86) 100%),
-  radial-gradient(85% 80% at 25% 95%,rgba(0,0,0,.3),transparent 72%)}
+  linear-gradient(180deg,rgba(10,15,20,.42) 0%,rgba(10,15,20,.08) 28%,rgba(10,15,20,.46) 66%,rgba(10,15,20,.9) 100%),
+  radial-gradient(85% 80% at 25% 95%,rgba(10,15,20,.42),transparent 72%)}
 .scene__inner{position:relative;z-index:2;width:100%;max-width:var(--maxw);margin-inline:auto}
 .scene__head{display:flex;align-items:baseline;gap:18px;margin-bottom:clamp(26px,4.5vh,52px)}
 .scene__no{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.22em;color:var(--accent)}
