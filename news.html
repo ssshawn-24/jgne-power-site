@@ -92,6 +92,13 @@
 
   <section class="section" id="notes">
     <div class="section__inner">
+      <div class="news-toolbar">
+        <span class="matrix-count" id="news-count">Showing 6 of 6 notes</span>
+        <label class="news-search" aria-label="Search technical notes">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8"/><path d="M10.8 10.8 14 14"/></svg>
+          <input id="news-search" type="search" placeholder="Search notes (e.g. 10C, LFP, 26650)...">
+        </label>
+      </div>
       <div class="newsyear"><span>2026</span><i></i></div>
       <div class="newslist">
         <a class="news__item" href="news/10c-lfp-26650-samples.html" data-cat="cells">
@@ -170,6 +177,11 @@
         </a>
       </div>
 
+      <div class="news-empty" id="news-empty" hidden>
+        <p>No engineering notes match your current filter.</p>
+        <button type="button" class="btn btn--sm" id="news-reset">Reset filters</button>
+      </div>
+
       <p class="note" style="margin-top:clamp(26px,4vh,44px)">Notes are updated when the line changes — not on a schedule.</p>
     </div>
   </section>
@@ -189,7 +201,12 @@
 
 <footer class="foot foot--page">
   <span>JGNE Power · 精工能源</span>
-  <span>Cylindrical cells and battery systems since 2020</span>
+  <nav class="foot__links" aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
   <span>© 2026 — Zaozhuang, Shandong</span>
 </footer>
 
@@ -211,23 +228,56 @@
 
 <script src="app.js"></script>
 <script>
-document.querySelectorAll('.catnav button').forEach(function(btn){
-  btn.addEventListener('click', function(){
-    var f = btn.dataset.filter;
-    document.querySelectorAll('.catnav button').forEach(function(b){ b.classList.toggle('is-on', b === btn); });
-    document.querySelectorAll('.news__item').forEach(function(item){
-      item.hidden = f !== 'all' && item.dataset.cat !== f;
+(() => {
+  let activeCat = 'all';
+  const btns = Array.from(document.querySelectorAll('.catnav button'));
+  const items = Array.from(document.querySelectorAll('.news__item'));
+  const years = Array.from(document.querySelectorAll('.newsyear'));
+  const searchIn = document.getElementById('news-search');
+  const countEl = document.getElementById('news-count');
+  const emptyEl = document.getElementById('news-empty');
+
+  const applyFilter = () => {
+    const q = (searchIn && searchIn.value || '').trim().toLowerCase();
+    let totalShown = 0;
+    items.forEach(item => {
+      const catOk = activeCat === 'all' || item.dataset.cat === activeCat;
+      const textOk = !q || item.textContent.toLowerCase().includes(q);
+      const show = catOk && textOk;
+      item.hidden = !show;
+      if (show) totalShown++;
     });
-    document.querySelectorAll('.newsyear').forEach(function(year){
-      var list = year.nextElementSibling;
-      if(!list) return;
-      var any = list.querySelectorAll('.news__item:not([hidden])').length;
+    years.forEach(year => {
+      const list = year.nextElementSibling;
+      if (!list) return;
+      const any = list.querySelectorAll('.news__item:not([hidden])').length;
       year.hidden = any === 0;
       list.hidden = any === 0;
       list.classList.toggle('is-single', any === 1);
     });
+    if (countEl) countEl.textContent = 'Showing ' + totalShown + ' of ' + items.length + ' notes';
+    if (emptyEl) emptyEl.hidden = totalShown > 0;
+  };
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeCat = btn.dataset.filter;
+      btns.forEach(b => b.classList.toggle('is-on', b === btn));
+      applyFilter();
+    });
   });
-});
+
+  if (searchIn) searchIn.addEventListener('input', applyFilter);
+  const resetBtn = document.getElementById('news-reset');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      activeCat = 'all';
+      if (searchIn) searchIn.value = '';
+      btns.forEach(b => b.classList.toggle('is-on', b.dataset.filter === 'all'));
+      applyFilter();
+    });
+  }
+})();
 </script>
 </body>
 </html>

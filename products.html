@@ -156,6 +156,135 @@
     </div>
   </section>
 
+  <!-- 交互式选型与 Pack 配置估算器 -->
+  <section class="section section--alt" id="selector">
+    <div class="section__inner">
+      <div class="section__head">
+        <div>
+          <p class="mono">Interactive tool</p>
+          <h2 style="margin-top:18px">Match your <em>duty.</em></h2>
+        </div>
+        <div>
+          <p class="lede">Select your operating priority to find the right cell build, or estimate a series-parallel pack configuration before sending an enquiry.</p>
+        </div>
+      </div>
+
+      <div class="tool-tabs" role="tablist" aria-label="Engineering tools">
+        <button type="button" class="tool-tab is-active" role="tab" aria-selected="true" data-tool-tab="cell"><span>01</span>Cell selector</button>
+        <button type="button" class="tool-tab" role="tab" aria-selected="false" data-tool-tab="pack"><span>02</span>Pack estimator</button>
+      </div>
+
+      <!-- Tab 1: Cell Selector -->
+      <div class="tool-panel" data-tool-panel="cell">
+        <div class="tool-inputs">
+          <div class="tool-group">
+            <span class="tool-label">01 · Primary operating duty</span>
+            <div class="chip-row" data-sel-group="duty">
+              <button type="button" class="chip-btn is-active" data-val="capacity">Runtime / Capacity</button>
+              <button type="button" class="chip-btn" data-val="high-rate">Peak load (10C)</button>
+              <button type="button" class="chip-btn" data-val="high-temp">High ambient heat</button>
+              <button type="button" class="chip-btn" data-val="low-temp">Sub-zero / Cold</button>
+            </div>
+          </div>
+          <div class="tool-group">
+            <span class="tool-label">02 · Chemistry preference</span>
+            <div class="chip-row" data-sel-group="chem">
+              <button type="button" class="chip-btn is-active" data-val="auto">Recommend for me</button>
+              <button type="button" class="chip-btn" data-val="LFP">LFP (3.2 V · cycle life)</button>
+              <button type="button" class="chip-btn" data-val="NCM">NCM (3.6 V · energy density)</button>
+            </div>
+          </div>
+          <div class="tool-group">
+            <span class="tool-label">03 · Enclosure / Format</span>
+            <div class="chip-row" data-sel-group="format">
+              <button type="button" class="chip-btn is-active" data-val="auto">Open / Recommend</button>
+              <button type="button" class="chip-btn" data-val="18650">18650 (Ø18 × 65 mm)</button>
+              <button type="button" class="chip-btn" data-val="26650">26650 (Ø26 × 65 mm)</button>
+            </div>
+          </div>
+        </div>
+        <div class="tool-output" aria-live="polite">
+          <div>
+            <p class="tool-result__eyebrow" id="sel-eyebrow">Recommended build · Capacity type</p>
+            <h3 class="tool-result__title" id="sel-title">18650 / 26650 · Capacity LFP</h3>
+            <p class="tool-result__desc" id="sel-desc">Energy-first electrode loading for long runtime and stable standby. Ideal for lighting, storage and standby systems.</p>
+            <div class="tool-metrics">
+              <div class="tool-metric"><span>Nominal voltage</span><strong id="sel-volt">3.2 V (LFP)</strong></div>
+              <div class="tool-metric"><span>Dimensions</span><strong id="sel-dim">Ø18 × 65 mm / Ø26 × 65 mm</strong></div>
+              <div class="tool-metric"><span>Typical use</span><strong id="sel-use">Lighting · storage · standby</strong></div>
+              <div class="tool-metric"><span>Compliance</span><strong id="sel-cert">UL1642 · UN38.3 · IEC 62133</strong></div>
+            </div>
+          </div>
+          <div class="tool-actions">
+            <a class="btn btn--primary btn--sm" id="sel-enquire" href="contact.html?tab=cell&amp;type=Capacity%20type&amp;chem=LFP&amp;format=18650%20%2F%2026650">Pre-fill sample enquiry
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+            </a>
+            <a class="btn btn--sm" id="sel-detail" href="products/capacity.html">View build details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Pack Estimator -->
+      <div class="tool-panel" data-tool-panel="pack" hidden>
+        <div class="tool-inputs">
+          <div class="tool-group">
+            <span class="tool-label">01 · Target system voltage &amp; energy</span>
+            <div class="field-grid">
+              <div class="field">
+                <label for="pack-v">Target Voltage (V)</label>
+                <input id="pack-v" type="number" min="3" max="120" step="1" value="24">
+              </div>
+              <div class="field">
+                <label for="pack-wh">Target Energy (Wh)</label>
+                <input id="pack-wh" type="number" min="20" max="20000" step="10" value="480">
+              </div>
+            </div>
+          </div>
+          <div class="tool-group">
+            <span class="tool-label">02 · Cell chemistry &amp; format</span>
+            <div class="field-grid">
+              <div class="field">
+                <label for="pack-chem">Chemistry</label>
+                <select id="pack-chem">
+                  <option value="LFP" selected>LFP — 3.2 V nominal</option>
+                  <option value="NCM">NCM — 3.6 V nominal</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pack-fmt">Cylindrical Format</label>
+                <select id="pack-fmt">
+                  <option value="26650" selected>26650 (Ø26 × 65 mm)</option>
+                  <option value="18650">18650 (Ø18 × 65 mm)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <p class="note" style="margin-top:18px">Estimates use representative cell capacities for initial sizing; exact Ah, BMS current limits and enclosure dimensions are confirmed per model.</p>
+        </div>
+        <div class="tool-output" aria-live="polite">
+          <div>
+            <p class="tool-result__eyebrow">Estimated pack architecture</p>
+            <h3 class="tool-result__title" id="pack-arch">8S 5P · 40 cells</h3>
+            <p class="tool-result__desc" id="pack-summary">25.6 V nominal LFP pack built from 26650 cells with in-house BMS, structural holder and thermal interface.</p>
+            <div class="tool-metrics">
+              <div class="tool-metric"><span>Nominal voltage</span><strong id="pack-out-v">25.6 V</strong></div>
+              <div class="tool-metric"><span>Est. pack energy</span><strong id="pack-out-wh">486 Wh</strong></div>
+              <div class="tool-metric"><span>Est. capacity</span><strong id="pack-out-ah">19.0 Ah</strong></div>
+              <div class="tool-metric"><span>Est. cell mass</span><strong id="pack-out-kg">~3.6 kg</strong></div>
+            </div>
+          </div>
+          <div class="tool-actions">
+            <a class="btn btn--primary btn--sm" id="pack-enquire" href="contact.html?tab=pack">Send this pack brief
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+            </a>
+            <button type="button" class="btn btn--sm" id="pack-copy">Copy summary</button>
+            <button type="button" class="btn btn--sm" id="pack-download">Download .txt brief</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--alt" id="range">
     <div class="section__inner">
       <div class="section__head">
@@ -190,6 +319,134 @@
             <div><dt>Temperature</dt><dd>Std · high · low</dd></div>
           </dl>
         </article>
+      </div>
+      <div class="blueprint" data-reveal>
+        <svg class="blueprint__svg" viewBox="0 0 420 190" role="img" aria-label="18650 (18 by 65 mm) and 26650 (26 by 65 mm) cylindrical cell scale drawing">
+          <!-- 18650 -->
+          <g transform="translate(55,28)">
+            <rect x="18" y="0" width="28" height="7" rx="2" fill="none" stroke="rgba(244,243,239,.45)" stroke-width="1.2"/>
+            <rect x="6" y="7" width="52" height="122" rx="6" fill="rgba(255,255,255,.03)" stroke="rgba(244,243,239,.72)" stroke-width="1.4"/>
+            <line x1="6" y1="22" x2="58" y2="22" stroke="rgba(244,243,239,.2)" stroke-dasharray="3 3"/>
+            <line x1="6" y1="114" x2="58" y2="114" stroke="rgba(244,243,239,.2)" stroke-dasharray="3 3"/>
+            <text x="32" y="73" text-anchor="middle" fill="#F6F5F1" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.5">18650</text>
+            <!-- width dim -->
+            <line x1="6" y1="145" x2="58" y2="145" stroke="#FF5A1F" stroke-width="1"/>
+            <text x="32" y="159" text-anchor="middle" fill="#FF5A1F" font-family="IBM Plex Mono, monospace" font-size="9.5">Ø18 mm</text>
+          </g>
+          <!-- height dim shared -->
+          <g transform="translate(158,35)">
+            <line x1="0" y1="0" x2="0" y2="122" stroke="rgba(244,243,239,.35)" stroke-width="1" stroke-dasharray="2 3"/>
+            <line x1="-5" y1="0" x2="5" y2="0" stroke="rgba(244,243,239,.5)" stroke-width="1"/>
+            <line x1="-5" y1="122" x2="5" y2="122" stroke="rgba(244,243,239,.5)" stroke-width="1"/>
+            <text x="0" y="65" text-anchor="middle" fill="#A9ABA5" font-family="IBM Plex Mono, monospace" font-size="9.5" transform="rotate(-90 0 65)">65 mm</text>
+          </g>
+          <!-- 26650 -->
+          <g transform="translate(215,28)">
+            <rect x="26" y="0" width="38" height="7" rx="2" fill="none" stroke="rgba(255,90,31,.7)" stroke-width="1.2"/>
+            <rect x="6" y="7" width="78" height="122" rx="7" fill="rgba(255,90,31,.06)" stroke="#FF5A1F" stroke-width="1.5"/>
+            <line x1="6" y1="22" x2="84" y2="22" stroke="rgba(255,90,31,.28)" stroke-dasharray="3 3"/>
+            <line x1="6" y1="114" x2="84" y2="114" stroke="rgba(255,90,31,.28)" stroke-dasharray="3 3"/>
+            <text x="45" y="73" text-anchor="middle" fill="#F6F5F1" font-family="IBM Plex Mono, monospace" font-size="11.5" letter-spacing="1.5">26650</text>
+            <!-- width dim -->
+            <line x1="6" y1="145" x2="84" y2="145" stroke="#FF5A1F" stroke-width="1"/>
+            <text x="45" y="159" text-anchor="middle" fill="#FF5A1F" font-family="IBM Plex Mono, monospace" font-size="9.5">Ø26 mm</text>
+          </g>
+        </svg>
+        <div class="blueprint__note">
+          <p class="mono">Scale comparison · 18650 vs 26650</p>
+          <h3>2.08× internal volume in the same 65 mm height</h3>
+          <p>Both formats share the same 65 mm axial length. Stepping from 18650 to 26650 more than doubles cylindrical volume, reducing parallel weld count and adding thermal headroom for 10C high-rate duty.</p>
+          <div class="blueprint__stats">
+            <div><span>18650 Volume</span><strong>16.5 cm³</strong></div>
+            <div><span>26650 Volume</span><strong>34.5 cm³</strong></div>
+            <div><span>Ratio</span><strong>2.08× capacity envelope</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 可筛选的参考规格矩阵 -->
+      <div class="matrix-controls">
+        <div class="chip-row" data-matrix-filter>
+          <button type="button" class="chip-btn is-active" data-mf="all">All platforms</button>
+          <button type="button" class="chip-btn" data-mf="18650">18650</button>
+          <button type="button" class="chip-btn" data-mf="26650">26650</button>
+          <button type="button" class="chip-btn" data-mf="LFP">LFP</button>
+          <button type="button" class="chip-btn" data-mf="NCM">NCM</button>
+          <button type="button" class="chip-btn" data-mf="10C">10C High-rate</button>
+        </div>
+        <span class="matrix-count" id="matrix-count">Showing 6 of 6 platforms</span>
+      </div>
+
+      <div class="spec-table-wrap" data-reveal>
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Format</th>
+              <th>Chemistry</th>
+              <th>Nominal V</th>
+              <th>Duty Focus</th>
+              <th>Compliance</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-body">
+            <tr data-tags="18650 LFP">
+              <td class="spec-table__model">18650 LFP · Capacity</td>
+              <td>Ø18 × 65 mm</td>
+              <td>LFP</td>
+              <td>3.2 V</td>
+              <td><span class="spec-badge">Runtime / Cycle life</span></td>
+              <td>UL1642 · UN38.3 · IEC 62133</td>
+              <td><a class="spec-table__cta" href="contact.html?tab=cell&amp;format=18650&amp;chem=LFP&amp;type=Capacity%20type#builder">Enquire →</a></td>
+            </tr>
+            <tr data-tags="18650 NCM">
+              <td class="spec-table__model">18650 NCM · Capacity</td>
+              <td>Ø18 × 65 mm</td>
+              <td>NCM</td>
+              <td>3.6 V</td>
+              <td><span class="spec-badge">Energy density</span></td>
+              <td>UL1642 · UN38.3 · IEC 62133</td>
+              <td><a class="spec-table__cta" href="contact.html?tab=cell&amp;format=18650&amp;chem=NCM&amp;type=Capacity%20type#builder">Enquire →</a></td>
+            </tr>
+            <tr data-tags="26650 LFP">
+              <td class="spec-table__model">26650 LFP · Capacity</td>
+              <td>Ø26 × 65 mm</td>
+              <td>LFP</td>
+              <td>3.2 V</td>
+              <td><span class="spec-badge">Storage / Standby</span></td>
+              <td>UL1642 · UN38.3 · IEC 62133</td>
+              <td><a class="spec-table__cta" href="contact.html?tab=cell&amp;format=26650&amp;chem=LFP&amp;type=Capacity%20type#builder">Enquire →</a></td>
+            </tr>
+            <tr data-tags="26650 LFP 10C">
+              <td class="spec-table__model">26650 LFP · 10C High-Rate</td>
+              <td>Ø26 × 65 mm</td>
+              <td>LFP</td>
+              <td>3.2 V</td>
+              <td><span class="spec-badge spec-badge--hot">10C Peak Load</span></td>
+              <td>UL1642 · UN38.3 · IEC 62133</td>
+              <td><a class="spec-table__cta" href="contact.html?tab=cell&amp;format=26650&amp;chem=LFP&amp;type=High-rate%20type%20(10C)#builder">Enquire →</a></td>
+            </tr>
+            <tr data-tags="18650 LFP NCM">
+              <td class="spec-table__model">18650 · High-Temp</td>
+              <td>Ø18 × 65 mm</td>
+              <td>LFP · NCM</td>
+              <td>3.2 / 3.6 V</td>
+              <td><span class="spec-badge">Elevated ambient</span></td>
+              <td>UL1642 · UN38.3 · CE · TÜV</td>
+              <td><a class="spec-table__cta" href="contact.html?tab=cell&amp;format=18650&amp;chem=LFP&amp;type=High-temperature%20type#builder">Enquire →</a></td>
+            </tr>
+            <tr data-tags="26650 LFP NCM">
+              <td class="spec-table__model">26650 · High-Temp</td>
+              <td>Ø26 × 65 mm</td>
+              <td>LFP · NCM</td>
+              <td>3.2 / 3.6 V</td>
+              <td><span class="spec-badge">Passive outdoor packs</span></td>
+              <td>UL1642 · UN38.3 · CE · TÜV</td>
+              <td><a class="spec-table__cta" href="contact.html?tab=cell&amp;format=26650&amp;chem=LFP&amp;type=High-temperature%20type#builder">Enquire →</a></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
       <p class="note" style="margin-top:clamp(24px,4vh,40px)">Capacity and rate: per model, with test report.</p>
     </div>
@@ -265,14 +522,32 @@
           <p class="lede">Tell us the load and the enclosure.</p>
         </div>
       </div>
-      <dl class="apps">
-        <div class="app"><dt>Lighting</dt><dd>High-drain fixtures.</dd></div>
-        <div class="app"><dt>Vehicle &amp; connected</dt><dd>Telematics. IP65 connectors.</dd></div>
-        <div class="app"><dt>Industrial · robotics · AGV</dt><dd>Hard cycling, all shift.</dd></div>
-        <div class="app"><dt>Light mobility</dt><dd>E-bike, scooter, LEV.</dd></div>
-        <div class="app"><dt>Storage</dt><dd>Cycle life first.</dd></div>
-        <div class="app"><dt>Medical</dt><dd>IEC 60601 packs.</dd></div>
-      </dl>
+      <div class="apps" role="tablist" aria-label="Application duties">
+        <button type="button" class="app is-selected" role="tab" aria-selected="true" data-app="lighting"><dt>Lighting</dt><dd>High-drain fixtures.</dd><span class="app__hint">View build →</span></button>
+        <button type="button" class="app" role="tab" aria-selected="false" data-app="vehicle"><dt>Vehicle &amp; connected</dt><dd>Telematics. IP65 connectors.</dd><span class="app__hint">View build →</span></button>
+        <button type="button" class="app" role="tab" aria-selected="false" data-app="robotics"><dt>Industrial · robotics · AGV</dt><dd>Hard cycling, all shift.</dd><span class="app__hint">View build →</span></button>
+        <button type="button" class="app" role="tab" aria-selected="false" data-app="mobility"><dt>Light mobility</dt><dd>E-bike, scooter, LEV.</dd><span class="app__hint">View build →</span></button>
+        <button type="button" class="app" role="tab" aria-selected="false" data-app="storage"><dt>Storage</dt><dd>Cycle life first.</dd><span class="app__hint">View build →</span></button>
+        <button type="button" class="app" role="tab" aria-selected="false" data-app="medical"><dt>Medical</dt><dd>IEC 60601 packs.</dd><span class="app__hint">View build →</span></button>
+      </div>
+      <div class="app-detail" aria-live="polite">
+        <div>
+          <p class="mono" id="app-d-eyebrow">Recommended duty · Lighting</p>
+          <h3 class="app-detail__title" id="app-d-title">Capacity-first 18650 / 26650 LFP or NCM</h3>
+          <p class="app-detail__desc" id="app-d-desc">Built for sustained runtime and stable discharge curves in portable, emergency and industrial high-drain lighting fixtures.</p>
+          <div style="margin-top:18px">
+            <a class="btn btn--primary btn--sm" id="app-d-cta" href="contact.html?tab=pack&amp;config=Lighting%20pack%20(18650%20%2F%2026650%20Capacity)#builder">Enquire for Lighting
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="app-detail__specs">
+          <div><span>Cell platform</span><strong id="app-d-cell">18650 / 26650 Capacity</strong></div>
+          <div><span>Chemistry</span><strong id="app-d-chem">LFP · NCM</strong></div>
+          <div><span>Pack options</span><strong id="app-d-pack">Custom BMS · compact holder</strong></div>
+          <div><span>Compliance</span><strong id="app-d-cert">UL1642 · UN38.3 · IEC 62133</strong></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -343,7 +618,15 @@
 
 <footer class="foot foot--page">
   <span>JGNE Power · 精工能源</span>
-  <span>Cylindrical cells and battery systems since 2020</span>
+  <nav class="foot__links" aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="products/capacity.html">Capacity</a>
+    <a href="products/high-rate.html">High-rate</a>
+    <a href="products/high-temperature.html">High-temp</a>
+    <a href="news.html">News</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
   <span>© 2026 — Zaozhuang, Shandong</span>
 </footer>
 
@@ -372,5 +655,287 @@
 </script>
 
 <script src="app.js"></script>
+<script>
+(() => {
+  /* Tool tab switching */
+  const tabs = document.querySelectorAll('[data-tool-tab]');
+  const panels = document.querySelectorAll('[data-tool-panel]');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.toolTab;
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', String(on));
+      });
+      panels.forEach(p => { p.hidden = p.dataset.toolPanel !== target; });
+    });
+  });
+
+  /* Cell selector logic */
+  const state = { duty: 'capacity', chem: 'auto', format: 'auto' };
+  const dutyMeta = {
+    capacity: {
+      name: 'Capacity type',
+      defaultChem: 'LFP',
+      defaultFmt: '18650 / 26650',
+      desc: 'Energy-first electrode loading for long runtime per charge and low self-discharge during standby.',
+      use: 'Lighting · storage · standby',
+      cert: 'UL1642 · UN38.3 · IEC 62133',
+      detail: 'products/capacity.html'
+    },
+    'high-rate': {
+      name: 'High-rate type',
+      defaultChem: 'LFP',
+      defaultFmt: '26650',
+      desc: 'Low internal impedance for continuous high discharge and fast recharge. 10C LFP 26650 is the reference platform.',
+      use: 'Robotics · AGV · power tools',
+      cert: 'UL1642 · UN38.3 · IEC 62133',
+      detail: 'products/high-rate.html'
+    },
+    'high-temp': {
+      name: 'High-temperature type',
+      defaultChem: 'LFP',
+      defaultFmt: '26650',
+      desc: 'Electrolyte and separator system tuned for sustained high ambient temperatures without active cooling.',
+      use: 'Outdoor · vehicle · industrial',
+      cert: 'UL1642 · UN38.3 · CE · TÜV',
+      detail: 'products/high-temperature.html'
+    },
+    'low-temp': {
+      name: 'Low-temperature build',
+      defaultChem: 'LFP',
+      defaultFmt: '18650 / 26650',
+      desc: 'Cold-climate electrolyte formulation available on request. Share your minimum operating temperature and discharge rate.',
+      use: 'Outdoor telemetry · cold storage',
+      cert: 'UL1642 · UN38.3 · SGS',
+      detail: 'products/high-temperature.html'
+    }
+  };
+
+  const renderSelector = () => {
+    const m = dutyMeta[state.duty];
+    const chem = state.chem === 'auto' ? m.defaultChem : state.chem;
+    const fmt = state.format === 'auto' ? m.defaultFmt : state.format;
+    const volt = chem === 'LFP' ? '3.2 V nominal (LFP)' : '3.6 V nominal (NCM)';
+    const dim = fmt === '18650' ? 'Ø18 × 65 mm' : fmt === '26650' ? 'Ø26 × 65 mm' : 'Ø18 × 65 / Ø26 × 65 mm';
+
+    document.getElementById('sel-eyebrow').textContent = 'Recommended build · ' + m.name;
+    document.getElementById('sel-title').textContent = fmt + ' ' + chem + ' · ' + m.name;
+    document.getElementById('sel-desc').textContent = m.desc;
+    document.getElementById('sel-volt').textContent = volt;
+    document.getElementById('sel-dim').textContent = dim;
+    document.getElementById('sel-use').textContent = m.use;
+    document.getElementById('sel-cert').textContent = m.cert;
+    document.getElementById('sel-detail').href = m.detail;
+
+    const params = new URLSearchParams({
+      tab: 'cell',
+      format: fmt,
+      chem: chem,
+      type: m.name
+    });
+    document.getElementById('sel-enquire').href = 'contact.html?' + params.toString() + '#builder';
+  };
+
+  document.querySelectorAll('[data-sel-group]').forEach(group => {
+    const key = group.dataset.selGroup;
+    group.addEventListener('click', e => {
+      const btn = e.target.closest('.chip-btn');
+      if (!btn) return;
+      state[key] = btn.dataset.val;
+      group.querySelectorAll('.chip-btn').forEach(b => b.classList.toggle('is-active', b === btn));
+      renderSelector();
+    });
+  });
+  renderSelector();
+
+  /* Pack estimator logic */
+  const cellSpecs = {
+    LFP: { '18650': { v: 3.2, ah: 1.8, g: 43 }, '26650': { v: 3.2, ah: 3.8, g: 88 } },
+    NCM: { '18650': { v: 3.6, ah: 2.6, g: 46 }, '26650': { v: 3.6, ah: 5.0, g: 94 } }
+  };
+  const vIn = document.getElementById('pack-v');
+  const whIn = document.getElementById('pack-wh');
+  const chemIn = document.getElementById('pack-chem');
+  const fmtIn = document.getElementById('pack-fmt');
+
+  const renderPack = () => {
+    const targetV = Math.max(3, Math.min(120, Number(vIn.value) || 24));
+    const targetWh = Math.max(20, Math.min(20000, Number(whIn.value) || 480));
+    const chem = chemIn.value;
+    const fmt = fmtIn.value;
+    const spec = cellSpecs[chem][fmt];
+
+    const s = Math.max(1, Math.round(targetV / spec.v));
+    const nomV = +(s * spec.v).toFixed(1);
+    const cellWh = spec.v * spec.ah;
+    const p = Math.max(1, Math.ceil(targetWh / (s * cellWh)));
+    const total = s * p;
+    const estWh = Math.round(total * cellWh);
+    const estAh = +(p * spec.ah).toFixed(1);
+    const estKg = +((total * spec.g) / 1000).toFixed(1);
+    const arch = s + 'S ' + p + 'P';
+
+    document.getElementById('pack-arch').textContent = arch + ' · ' + total + ' cells';
+    document.getElementById('pack-summary').textContent = nomV + ' V nominal ' + chem + ' pack using ' + fmt + ' cells, with in-house BMS, structural holder and thermal design.';
+    document.getElementById('pack-out-v').textContent = nomV + ' V';
+    document.getElementById('pack-out-wh').textContent = estWh + ' Wh';
+    document.getElementById('pack-out-ah').textContent = estAh + ' Ah';
+    document.getElementById('pack-out-kg').textContent = '~' + estKg + ' kg';
+
+    const params = new URLSearchParams({
+      tab: 'pack',
+      config: arch + ' (' + nomV + 'V / ~' + estWh + 'Wh, ' + fmt + ' ' + chem + ')'
+    });
+    document.getElementById('pack-enquire').href = 'contact.html?' + params.toString() + '#builder';
+  };
+
+  [vIn, whIn, chemIn, fmtIn].forEach(el => el.addEventListener('input', renderPack));
+  renderPack();
+
+  /* Pack summary copy & .txt download */
+  const buildPackText = () => {
+    return [
+      'JGNE Power — Preliminary Pack Configuration Brief',
+      '==================================================',
+      'Architecture : ' + document.getElementById('pack-arch').textContent,
+      'Chemistry    : ' + chemIn.value,
+      'Cell Format  : ' + fmtIn.value,
+      'Nominal V    : ' + document.getElementById('pack-out-v').textContent,
+      'Est. Energy  : ' + document.getElementById('pack-out-wh').textContent,
+      'Est. Capacity: ' + document.getElementById('pack-out-ah').textContent,
+      'Est. Mass    : ' + document.getElementById('pack-out-kg').textContent + ' (bare cells)',
+      '',
+      'Contact JGNE Power Engineering:',
+      'Email: 260028@goldencell.biz | Tel: +86 183 6667 1932',
+      'Plant: No. X6699 Guangming Road, High-tech Zone, Zaozhuang, Shandong, China'
+    ].join('\n');
+  };
+
+  document.getElementById('pack-copy').addEventListener('click', function () {
+    if (window.JGNE && window.JGNE.copyText) window.JGNE.copyText(buildPackText(), this);
+  });
+
+  document.getElementById('pack-download').addEventListener('click', () => {
+    const blob = new Blob([buildPackText()], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'JGNE-Power-Pack-Brief.txt';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  /* Reference platform matrix filter */
+  const mfGroup = document.querySelector('[data-matrix-filter]');
+  const mRows = Array.from(document.querySelectorAll('#matrix-body tr'));
+  const mCount = document.getElementById('matrix-count');
+  if (mfGroup && mRows.length) {
+    mfGroup.addEventListener('click', e => {
+      const btn = e.target.closest('.chip-btn');
+      if (!btn) return;
+      const f = btn.dataset.mf;
+      mfGroup.querySelectorAll('.chip-btn').forEach(b => b.classList.toggle('is-active', b === btn));
+      let shown = 0;
+      mRows.forEach(tr => {
+        const match = f === 'all' || tr.dataset.tags.split(' ').includes(f);
+        tr.hidden = !match;
+        if (match) shown++;
+      });
+      if (mCount) mCount.textContent = 'Showing ' + shown + ' of ' + mRows.length + ' platforms';
+    });
+  }
+
+  /* Interactive 6 Application Duty cards */
+  const appData = {
+    lighting: {
+      label: 'Lighting',
+      title: 'Capacity-first 18650 / 26650 LFP or NCM',
+      desc: 'Built for sustained runtime and stable discharge curves in portable, emergency and industrial high-drain lighting fixtures.',
+      cell: '18650 / 26650 Capacity',
+      chem: 'LFP · NCM',
+      pack: 'Custom BMS · compact holder',
+      cert: 'UL1642 · UN38.3 · IEC 62133',
+      config: 'Lighting pack (18650 / 26650 Capacity)'
+    },
+    vehicle: {
+      label: 'Vehicle & connected',
+      title: 'High-temperature cells with IP65 pack connectors',
+      desc: 'Tuned for elevated cabin and outdoor ambient temperatures, vibration-resistant module structure, and sealed IP65 interfaces.',
+      cell: '18650 / 26650 High-temp',
+      chem: 'LFP (wide ambient)',
+      pack: 'IP65 connector · CAN / UART BMS',
+      cert: 'UN38.3 · CE · TÜV · IP65',
+      config: 'Vehicle / telematics pack (High-temp LFP, IP65)'
+    },
+    robotics: {
+      label: 'Industrial · robotics · AGV',
+      title: '10C LFP 26650 High-Rate platform',
+      desc: 'Handles continuous multi-shift high-current loads and opportunity fast charging between warehouse runs with full lot matching.',
+      cell: '26650 LFP · 10C High-Rate',
+      chem: 'LFP (high cycle life)',
+      pack: 'High-current BMS · thermal path',
+      cert: 'UL1642 · UN38.3 · IEC 62133',
+      config: 'Robotics / AGV pack (26650 LFP 10C High-Rate)'
+    },
+    mobility: {
+      label: 'Light mobility',
+      title: 'Balanced energy & discharge for e-bike, scooter & LEV',
+      desc: 'Matched 18650 or 26650 strings engineered for hill-climb peak current, thermal stability and long-term pack balance.',
+      cell: '18650 / 26650 NCM or LFP',
+      chem: 'NCM · LFP',
+      pack: 'Smart BMS · shock-damped enclosure',
+      cert: 'UN38.3 · IEC 62133 · CE',
+      config: 'Light mobility LEV pack (18650 / 26650)'
+    },
+    storage: {
+      label: 'Storage',
+      title: 'Long-cycle LFP 26650 Capacity platform',
+      desc: 'Prioritizes calendar life, tight lot-to-lot capacity matching and low self-discharge for residential, telecom and backup storage.',
+      cell: '26650 LFP Capacity',
+      chem: 'LFP (3.2 V nominal)',
+      pack: 'Multi-string BMS · passive cooling',
+      cert: 'UL1642 · UN38.3 · IEC 62133',
+      config: 'Energy storage pack (26650 LFP Capacity)'
+    },
+    medical: {
+      label: 'Medical',
+      title: 'Traceable cells & IEC 60601 compliant packs',
+      desc: 'Single-site powder-to-pack quality record with full incoming/formation data, redundant BMS protection and medical compliance.',
+      cell: '18650 / 26650 Matched lot',
+      chem: 'LFP · NCM',
+      pack: 'Redundant BMS · SMBus / I2C',
+      cert: 'IEC 60601 · IEC 62133 · UL1642',
+      config: 'Medical device pack (IEC 60601 compliant)'
+    }
+  };
+
+  const appBtns = document.querySelectorAll('[data-app]');
+  appBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const d = appData[btn.dataset.app];
+      if (!d) return;
+      appBtns.forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('is-selected', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      document.getElementById('app-d-eyebrow').textContent = 'Recommended duty · ' + d.label;
+      document.getElementById('app-d-title').textContent = d.title;
+      document.getElementById('app-d-desc').textContent = d.desc;
+      document.getElementById('app-d-cell').textContent = d.cell;
+      document.getElementById('app-d-chem').textContent = d.chem;
+      document.getElementById('app-d-pack').textContent = d.pack;
+      document.getElementById('app-d-cert').textContent = d.cert;
+      const cta = document.getElementById('app-d-cta');
+      cta.href = 'contact.html?tab=pack&config=' + encodeURIComponent(d.config) + '#builder';
+      cta.firstChild.textContent = 'Enquire for ' + d.label + ' ';
+    });
+  });
+})();
+</script>
 </body>
 </html>

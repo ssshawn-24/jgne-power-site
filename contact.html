@@ -18,8 +18,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@200;300;400;500&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
-<meta property="og:image" content="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cinematic%20dark%20factory%20floor%2C%20long%20perspective%20between%20machine%20tools%2C%20overhead%20task%20lights%2C%20polished%20concrete%20reflecting%20cold%20light%2C%20an%20operator%20in%20dark%20workwear%20inspecting%20a%20component%2C%20near%20black%20shadows%2C%20documentary%2035mm%20photography&amp;amp;image_size=landscape_16_9">
-<meta name="twitter:image" content="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cinematic%20dark%20factory%20floor%2C%20long%20perspective%20between%20machine%20tools%2C%20overhead%20task%20lights%2C%20polished%20concrete%20reflecting%20cold%20light%2C%20an%20operator%20in%20dark%20workwear%20inspecting%20a%20component%2C%20near%20black%20shadows%2C%20documentary%2035mm%20photography&amp;amp;image_size=landscape_16_9"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jgnepower.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://jgnepower.com/contact.html"}]}</script>
+<meta property="og:image" content="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cinematic%20dark%20factory%20floor%2C%20long%20perspective%20between%20machine%20tools%2C%20overhead%20task%20lights%2C%20polished%20concrete%20reflecting%20cold%20light%2C%20an%20operator%20in%20dark%20workwear%20inspecting%20a%20component%2C%20near%20black%20shadows%2C%20documentary%2035mm%20photography&amp;image_size=landscape_16_9">
+<meta name="twitter:image" content="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cinematic%20dark%20factory%20floor%2C%20long%20perspective%20between%20machine%20tools%2C%20overhead%20task%20lights%2C%20polished%20concrete%20reflecting%20cold%20light%2C%20an%20operator%20in%20dark%20workwear%20inspecting%20a%20component%2C%20near%20black%20shadows%2C%20documentary%2035mm%20photography&amp;image_size=landscape_16_9"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jgnepower.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://jgnepower.com/contact.html"}]}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
 </head>
@@ -95,15 +95,24 @@
         <dl class="contactgrid__rows" data-reveal>
           <div class="contactgrid__row">
             <dt>Address</dt>
-            <dd>No. X6699 Guangming Road<br>High-tech Zone, Zaozhuang<br>Shandong, China</dd>
+            <dd>
+              No. X6699 Guangming Road<br>High-tech Zone, Zaozhuang<br>Shandong, China
+              <div style="margin-top:8px"><button type="button" class="copy-btn" data-copy="No. X6699 Guangming Road, High-tech Zone, Zaozhuang, Shandong, China">Copy address</button></div>
+            </dd>
           </div>
           <div class="contactgrid__row">
             <dt>Email</dt>
-            <dd><a href="mailto:260028@goldencell.biz">260028@goldencell.biz</a></dd>
+            <dd class="copy-inline">
+              <a href="mailto:260028@goldencell.biz">260028@goldencell.biz</a>
+              <button type="button" class="copy-btn" data-copy="260028@goldencell.biz">Copy</button>
+            </dd>
           </div>
           <div class="contactgrid__row">
             <dt>Phone</dt>
-            <dd><a href="tel:+8618366671932">+86 183 6667 1932</a></dd>
+            <dd class="copy-inline">
+              <a href="tel:+8618366671932">+86 183 6667 1932</a>
+              <button type="button" class="copy-btn" data-copy="+86 183 6667 1932">Copy</button>
+            </dd>
           </div>
           <div class="contactgrid__row">
             <dt>Visits</dt>
@@ -112,18 +121,119 @@
         </dl>
 
         <div class="contactcards" data-reveal style="--d:100ms">
-          <a href="mailto:260028@goldencell.biz?subject=Cell%20enquiry%20%E2%80%94%2018650%20%2F%2026650&amp;body=Format%3A%20%0AChemistry%3A%20%0AApplication%3A%20%0AExpected%20annual%20volume%3A%20">
+          <a href="#builder" data-jump-tab="cell">
             <span><b>Cell enquiry</b><small>18650 · 26650 · samples</small></span>
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
           </a>
-          <a href="mailto:260028@goldencell.biz?subject=Pack%20enquiry%20%E2%80%94%20custom%20battery%20system&amp;body=Application%3A%20%0AVoltage%20%2F%20capacity%3A%20%0AEnclosure%20%2F%20connector%3A%20%0AExpected%20annual%20volume%3A%20">
+          <a href="#builder" data-jump-tab="pack">
             <span><b>Pack enquiry</b><small>BMS · structure · thermal</small></span>
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
           </a>
-          <a href="mailto:260028@goldencell.biz?subject=Plant%20visit%20request&amp;body=Preferred%20date%3A%20%0ANumber%20of%20visitors%3A%20%0AFocus%20(cells%20%2F%20packs%20%2F%20test%20floor)%3A%20">
+          <a href="#builder" data-jump-tab="visit">
             <span><b>Plant visit</b><small>By appointment</small></span>
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
           </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 交互式询盘构造器（支持邮件客户端打开 + 一键复制） -->
+  <section class="section section--alt" id="builder">
+    <div class="section__inner">
+      <div class="section__head">
+        <div>
+          <p class="mono">02 — Enquiry builder</p>
+          <h2 style="margin-top:18px">Prepare your <em>brief.</em></h2>
+        </div>
+        <div>
+          <p class="lede">Fill in what you know — then open directly in your mail app or copy the formatted brief to paste into webmail, WeChat or Feishu.</p>
+        </div>
+      </div>
+
+      <div class="tool-tabs" role="tablist" aria-label="Enquiry type">
+        <button type="button" class="tool-tab is-active" role="tab" aria-selected="true" data-enq-tab="cell"><span>01</span>Cell samples</button>
+        <button type="button" class="tool-tab" role="tab" aria-selected="false" data-enq-tab="pack"><span>02</span>Custom pack</button>
+        <button type="button" class="tool-tab" role="tab" aria-selected="false" data-enq-tab="visit"><span>03</span>Plant visit</button>
+      </div>
+
+      <div class="tool-panel">
+        <div class="tool-inputs">
+          <div class="field-grid">
+            <div class="field">
+              <label for="enq-company">Company / Team</label>
+              <input id="enq-company" type="text" placeholder="e.g. Acme Robotics GmbH">
+            </div>
+            <div class="field">
+              <label for="enq-name">Your Name</label>
+              <input id="enq-name" type="text" placeholder="e.g. Alex Chen">
+            </div>
+          </div>
+
+          <div class="field-grid" style="margin-top:14px" id="enq-cell-fields">
+            <div class="field">
+              <label for="enq-format">Format</label>
+              <select id="enq-format">
+                <option value="18650">18650 (Ø18 × 65 mm)</option>
+                <option value="26650">26650 (Ø26 × 65 mm)</option>
+                <option value="18650 / 26650" selected>Open / Recommend</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="enq-chem">Chemistry &amp; Type</label>
+              <input id="enq-chem" type="text" value="LFP · Capacity type" placeholder="e.g. LFP · 10C High-rate">
+            </div>
+          </div>
+
+          <div class="field-grid field-grid--1" style="margin-top:14px" id="enq-pack-fields" hidden>
+            <div class="field">
+              <label for="enq-config">Target Voltage / Energy / Configuration</label>
+              <input id="enq-config" type="text" placeholder="e.g. 24V 20Ah (8S 5P, 26650 LFP), IP65 connector">
+            </div>
+          </div>
+
+          <div class="field-grid" style="margin-top:14px" id="enq-visit-fields" hidden>
+            <div class="field">
+              <label for="enq-date">Preferred Date</label>
+              <input id="enq-date" type="date">
+            </div>
+            <div class="field">
+              <label for="enq-visitors">Visitors &amp; Focus</label>
+              <input id="enq-visitors" type="text" placeholder="e.g. 2 engineers · cell line &amp; test floor">
+            </div>
+          </div>
+
+          <div class="field-grid" style="margin-top:14px">
+            <div class="field">
+              <label for="enq-app">Application / Duty</label>
+              <input id="enq-app" type="text" placeholder="e.g. AGV / medical / outdoor lighting">
+            </div>
+            <div class="field">
+              <label for="enq-vol">Expected Annual Volume</label>
+              <input id="enq-vol" type="text" placeholder="e.g. 50,000 cells / 2,000 packs">
+            </div>
+          </div>
+
+          <div class="field-grid field-grid--1" style="margin-top:14px">
+            <div class="field">
+              <label for="enq-notes">Additional Notes</label>
+              <textarea id="enq-notes" placeholder="Operating temperature, certifications needed (UL1642 / UN38.3 / IEC 62133 / IEC 60601), sample timeline..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-output">
+          <div>
+            <p class="tool-result__eyebrow">Ready to send · 260028@goldencell.biz</p>
+            <h3 class="tool-result__title" id="enq-subject-preview">Cell enquiry — 18650 / 26650</h3>
+            <pre class="brief-preview" id="enq-body-preview"></pre>
+          </div>
+          <div class="tool-actions">
+            <a class="btn btn--primary btn--sm" id="enq-mailto" href="mailto:260028@goldencell.biz">Open in email app
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+            </a>
+            <button type="button" class="btn btn--sm" id="enq-copy">Copy formatted brief</button>
+          </div>
         </div>
       </div>
     </div>
@@ -138,7 +248,7 @@
           <span class="split__cap">Test floor · by appointment</span>
         </div>
         <div class="split__body" data-reveal style="--d:100ms">
-          <p class="mono">02 — Preparing an enquiry</p>
+          <p class="mono">03 — Preparing an enquiry</p>
           <h3>What helps us answer first time</h3>
           <p class="lede">For cells: format, chemistry, application, duty cycle and expected annual volume. For packs: voltage and capacity target, enclosure and connector constraints, and the environment the pack will live in.</p>
           <p class="lede">If a specification is still open, say so — the application is usually enough to start the conversation.</p>
@@ -146,6 +256,44 @@
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
           </a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 常见工程与商务问答 -->
+  <section class="section" id="faq">
+    <div class="section__inner">
+      <div class="section__head">
+        <div>
+          <p class="mono">04 — Common questions</p>
+          <h2 style="margin-top:18px">Before you <em>write.</em></h2>
+        </div>
+        <div>
+          <p class="lede">Direct answers on sampling, certifications, custom packs and visiting the Zaozhuang base.</p>
+        </div>
+      </div>
+
+      <div class="faq">
+        <details class="faq__item" open>
+          <summary>How do sampling and MOQ work for 18650 and 26650 cells?<span class="faq__icon" aria-hidden="true">+</span></summary>
+          <div class="faq__body">Samples are drawn from series production (not a separate pilot line) after we review your duty cycle, format and chemistry. MOQ and series lead times are quoted per model alongside the sample test report.</div>
+        </details>
+        <details class="faq__item">
+          <summary>Which safety and transport certifications are on file?<span class="faq__icon" aria-hidden="true">+</span></summary>
+          <div class="faq__body">On the cell and pack side we maintain UL1642, UN38.3, IEC 62133 and IEC 60601 testing where the application calls for it, plus CE, TÜV attestation of compliance, SGS reports and IP65 connector validation for export across 40+ markets.</div>
+        </details>
+        <details class="faq__item">
+          <summary>Do you design and assemble custom BMS and battery packs in-house?<span class="faq__icon" aria-hidden="true">+</span></summary>
+          <div class="faq__body">Yes. BMS hardware/firmware, structural holders, thermal interfaces and end-of-line pack testing all sit inside the same 2.5 GWh Zaozhuang base as cathode processing and cell winding — OEM and ODM programmes run on one continuous quality record.</div>
+        </details>
+        <details class="faq__item">
+          <summary>Can we get low-temperature or custom-matched cell lots?<span class="faq__icon" aria-hidden="true">+</span></summary>
+          <div class="faq__body">Yes. Low-temperature electrolyte builds are available on request (state your minimum operating temperature and discharge rate). All cells entering a pack are matched by capacity, voltage and internal resistance within a single lot.</div>
+        </details>
+        <details class="faq__item">
+          <summary>How can we arrange an audit or plant visit in Zaozhuang?<span class="faq__icon" aria-hidden="true">+</span></summary>
+          <div class="faq__body">Use the Plant visit tab in the Enquiry Builder above with your preferred date and focus (cell line, pack floor or test area). Our team responds within two working days to confirm the schedule.</div>
+        </details>
       </div>
     </div>
   </section>
@@ -165,7 +313,12 @@
 
 <footer class="foot foot--page">
   <span>JGNE Power · 精工能源</span>
-  <span>Cylindrical cells and battery systems since 2020</span>
+  <nav class="foot__links" aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="news.html">News</a>
+    <a href="about.html">About</a>
+  </nav>
   <span>© 2026 — Zaozhuang, Shandong</span>
 </footer>
 
@@ -193,5 +346,99 @@
 </script>
 
 <script src="app.js"></script>
+<script>
+(() => {
+  let activeTab = 'cell';
+  const tabs = document.querySelectorAll('[data-enq-tab]');
+  const cellFields = document.getElementById('enq-cell-fields');
+  const packFields = document.getElementById('enq-pack-fields');
+  const visitFields = document.getElementById('enq-visit-fields');
+
+  const els = {
+    company: document.getElementById('enq-company'),
+    name: document.getElementById('enq-name'),
+    format: document.getElementById('enq-format'),
+    chem: document.getElementById('enq-chem'),
+    config: document.getElementById('enq-config'),
+    date: document.getElementById('enq-date'),
+    visitors: document.getElementById('enq-visitors'),
+    app: document.getElementById('enq-app'),
+    vol: document.getElementById('enq-vol'),
+    notes: document.getElementById('enq-notes')
+  };
+
+  const setTab = tab => {
+    activeTab = ['cell', 'pack', 'visit'].includes(tab) ? tab : 'cell';
+    tabs.forEach(t => {
+      const on = t.dataset.enqTab === activeTab;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', String(on));
+    });
+    cellFields.hidden = activeTab !== 'cell';
+    packFields.hidden = activeTab !== 'pack';
+    visitFields.hidden = activeTab !== 'visit';
+    renderBrief();
+  };
+
+  const renderBrief = () => {
+    const subjMap = {
+      cell: 'Cell enquiry — ' + (els.format.value || '18650 / 26650'),
+      pack: 'Pack enquiry — custom battery system',
+      visit: 'Plant visit request — Zaozhuang base'
+    };
+    const subject = subjMap[activeTab];
+    const lines = [];
+    if (els.company.value.trim()) lines.push('Company: ' + els.company.value.trim());
+    if (els.name.value.trim()) lines.push('Contact: ' + els.name.value.trim());
+
+    if (activeTab === 'cell') {
+      lines.push('Format: ' + els.format.value);
+      lines.push('Chemistry / Build: ' + (els.chem.value.trim() || 'Open'));
+    } else if (activeTab === 'pack') {
+      lines.push('Pack Target: ' + (els.config.value.trim() || 'To be discussed'));
+    } else {
+      lines.push('Preferred Date: ' + (els.date.value || 'Flexible'));
+      lines.push('Visitors / Focus: ' + (els.visitors.value.trim() || 'Cell line, pack floor & test area'));
+    }
+
+    if (els.app.value.trim()) lines.push('Application: ' + els.app.value.trim());
+    if (els.vol.value.trim()) lines.push('Annual Volume: ' + els.vol.value.trim());
+    if (els.notes.value.trim()) lines.push('Notes: ' + els.notes.value.trim());
+
+    const body = lines.join('\n');
+    document.getElementById('enq-subject-preview').textContent = subject;
+    document.getElementById('enq-body-preview').textContent = body;
+    document.getElementById('enq-mailto').href =
+      'mailto:260028@goldencell.biz?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  };
+
+  tabs.forEach(t => t.addEventListener('click', () => setTab(t.dataset.enqTab)));
+  document.querySelectorAll('[data-jump-tab]').forEach(a => {
+    a.addEventListener('click', () => setTab(a.dataset.jumpTab));
+  });
+  Object.values(els).forEach(el => el.addEventListener('input', renderBrief));
+
+  document.getElementById('enq-copy').addEventListener('click', function () {
+    const text = 'To: 260028@goldencell.biz\nSubject: ' +
+      document.getElementById('enq-subject-preview').textContent + '\n\n' +
+      document.getElementById('enq-body-preview').textContent;
+    if (window.JGNE && window.JGNE.copyText) window.JGNE.copyText(text, this);
+  });
+
+  /* Hydrate from URL params (from products.html selector / pack estimator) */
+  const q = new URLSearchParams(window.location.search);
+  if (q.get('format')) {
+    const opt = Array.from(els.format.options).find(o => o.value === q.get('format'));
+    if (opt) els.format.value = opt.value;
+  }
+  if (q.get('chem') || q.get('type')) {
+    els.chem.value = [q.get('chem'), q.get('type')].filter(Boolean).join(' · ');
+  }
+  if (q.get('config')) {
+    els.config.value = q.get('config');
+  }
+  setTab(q.get('tab') || 'cell');
+})();
+</script>
 </body>
 </html>
