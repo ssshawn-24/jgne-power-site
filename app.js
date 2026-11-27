@@ -365,3 +365,150 @@
     }
   }
 })();
+
+/* ── 询价 brief + 邮件表单（合并自本地版） ── */
+(() => {
+  const picker = document.querySelector('.brief');
+  const summary = document.getElementById('briefSummary');
+  const sendBtn = document.getElementById('briefSend');
+  const form = document.getElementById('briefForm');
+  const context = document.getElementById('cformContext');
+  const status = document.getElementById('cformStatus');
+  const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+  const message = form ? form.querySelector('textarea[name="message"]') : null;
+  const nameInput = form ? form.querySelector('input[name="name"]') : null;
+  if (!picker || !summary || !sendBtn || !form) return;
+
+  const base = 'mailto:260028@goldencell.biz';
+
+  const values = () => {
+    const pick = (name) => {
+      const input = picker.querySelector(`input[name="${name}"]:checked`);
+      return input ? input.value : '';
+    };
+    return [pick('format'), pick('chem'), pick('type'), pick('vol')];
+  };
+
+  const template = (v) => [
+    `Format: ${v[0]}`,
+    `Chemistry: ${v[1]}`,
+    `Type: ${v[2]}`,
+    `Volume: ${v[3]}`
+  ].join('\n');
+
+  let last = '';
+
+  const render = () => {
+    const v = values();
+    summary.innerHTML = `<b>${v[0]}</b>` + v.join(' · ').slice(v[0].length);
+    if (context) context.textContent = v.join(' · ');
+    if (message) {
+      const current = message.value.trim();
+      if (current === '' || current === last.trim()) message.value = template(v);
+    }
+    last = message ? message.value : '';
+  };
+
+  sendBtn.addEventListener('click', () => {
+    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (nameInput) setTimeout(() => nameInput.focus({ preventScroll: true }), 420);
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const v = values();
+    const name = (data.get('name') || '').toString().trim();
+    const mail = (data.get('email') || '').toString().trim();
+    if (!name || !mail) {
+      form.reportValidity();
+      return;
+    }
+    const body = [
+      `Name: ${name}`,
+      `Company: ${(data.get('company') || '').toString().trim()}`,
+      `Email: ${mail}`,
+      `Format: ${v[0]}`,
+      `Chemistry: ${v[1]}`,
+      `Type: ${v[2]}`,
+      `Volume: ${v[3]}`,
+      '',
+      (data.get('message') || '').toString().trim()
+    ].join('\n');
+    const subject = `Cell enquiry — ${v[0]} ${v[1]} · ${name}`;
+    const mailto = `${base}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    // 未配置端点时退回邮件客户端
+    const endpoint = (form.dataset.endpoint || '').trim();
+    if (!endpoint) {
+      window.location.href = mailto;
+      return;
+    }
+
+    const label = submitBtn ? submitBtn.querySelector('.btn__label') : null;
+    if (label) label.textContent = 'Sending';
+    if (submitBtn) submitBtn.disabled = true;
+    if (status) status.hidden = true;
+
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          format: v[0],
+          chemistry: v[1],
+          type: v[2],
+          volume: v[3],
+          name,
+          company: (data.get('company') || '').toString().trim(),
+          email: mail,
+          message: (data.get('message') || '').toString().trim(),
+          website: (data.get('website') || '').toString()
+        })
+      });
+      if (!res.ok) throw new Error(`http_${res.status}`);
+      form.reset();
+      render();
+      if (status) {
+        status.textContent = 'Received. We reply within one working day.';
+        status.dataset.kind = 'ok';
+        status.hidden = false;
+      }
+    } catch (err) {
+      if (status) {
+        status.innerHTML = 'Could not reach the server. <a href="' + mailto + '">Send it by email instead</a>.';
+        status.dataset.kind = 'warn';
+        status.hidden = false;
+      }
+    } finally {
+      if (label) label.textContent = 'Send by email';
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+
+  picker.addEventListener('change', render);
+  render();
+
+  // 从产品页 URL 预填 brief（format / chem / type / config）
+  const q = new URLSearchParams(window.location.search);
+  const norm = (s) => (s || '').toLowerCase().replace(/\([^)]*\)/g, '').replace(/\btype\b/g, '').replace(/\s+/g, '').trim();
+  const setRadio = (name, val) => {
+    const want = norm(val);
+    if (!want) return;
+    const inputs = picker.querySelectorAll(`input[name="${name}"]`);
+    for (const inp of inputs) {
+      const have = norm(inp.value);
+      if (have && (have === want || want.indexOf(have) === 0)) { inp.checked = true; render(); return; }
+    }
+  };
+  setRadio('format', q.get('format'));
+  setRadio('chem', q.get('chem'));
+  setRadio('type', q.get('type'));
+  setRadio('vol', q.get('vol'));
+  const packConfig = (q.get('config') || '').trim();
+  if (packConfig && message) {
+    const base = message.value.trim();
+    message.value = (base ? base + '\n\n' : '') + 'Pack target: ' + packConfig;
+    last = message.value;
+  }
+})();
