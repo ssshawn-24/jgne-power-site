@@ -37,6 +37,7 @@
     if (fill) fill.style.transform = 'scaleX(' + (max > 0 ? doc.scrollTop / max : 0) + ')';
     if (bar) bar.classList.toggle('is-scrolled', doc.scrollTop > 48);
     backtop.classList.toggle('is-visible', doc.scrollTop > 540);
+    backtop.classList.toggle('is-near-bottom', max > 0 && (max - doc.scrollTop) < 120);
     ticking = false;
   };
 
@@ -136,31 +137,37 @@
 
   /* ── Copy-to-clipboard helper ── */
   const copyText = async (text, btn) => {
+    let ok = false;
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(text);
-      } else {
+        ok = true;
+      }
+    } catch (_) {}
+    if (!ok) {
+      try {
         const ta = document.createElement('textarea');
         ta.value = text;
+        ta.setAttribute('readonly', '');
         ta.style.position = 'fixed';
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        document.execCommand('copy');
+        ok = document.execCommand('copy');
         ta.remove();
-      }
-      if (btn) {
-        const orig = btn.dataset.origLabel || btn.textContent;
-        btn.dataset.origLabel = orig;
-        btn.textContent = 'Copied ✓';
-        btn.classList.add('is-copied');
-        clearTimeout(btn._t);
-        btn._t = setTimeout(() => {
-          btn.textContent = orig;
-          btn.classList.remove('is-copied');
-        }, 1800);
-      }
-    } catch (_) {}
+      } catch (_) {}
+    }
+    if (ok && btn) {
+      const orig = btn.dataset.origLabel || btn.textContent;
+      btn.dataset.origLabel = orig;
+      btn.textContent = 'Copied ✓';
+      btn.classList.add('is-copied');
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove('is-copied');
+      }, 1800);
+    }
   };
 
   document.addEventListener('click', e => {
@@ -389,19 +396,26 @@
     return [pick('format'), pick('chem'), pick('type'), pick('vol')];
   };
 
-  const template = (v) => [
-    `Format: ${v[0]}`,
-    `Chemistry: ${v[1]}`,
-    `Type: ${v[2]}`,
-    `Volume: ${v[3]}`
-  ].join('\n');
+  const q = new URLSearchParams(window.location.search);
+  const packConfig = (q.get('config') || '').trim();
+
+  const template = (v) => {
+    const lines = [
+      `Format: ${v[0]}`,
+      `Chemistry: ${v[1]}`,
+      `Type: ${v[2]}`,
+      `Volume: ${v[3]}`
+    ];
+    if (packConfig) lines.push('', `Pack target: ${packConfig}`);
+    return lines.join('\n');
+  };
 
   let last = '';
 
   const render = () => {
     const v = values();
     summary.innerHTML = `<b>${v[0]}</b>` + v.join(' · ').slice(v[0].length);
-    if (context) context.textContent = v.join(' · ');
+    if (context) context.textContent = v.join(' · ') + (packConfig ? ` · ${packConfig}` : '');
     if (message) {
       const current = message.value.trim();
       if (current === '' || current === last.trim()) message.value = template(v);
@@ -424,17 +438,24 @@
       form.reportValidity();
       return;
     }
-    const body = [
+    const msgText = (data.get('message') || '').toString().trim();
+    const hasSpecBlock = /^Format:/i.test(msgText);
+    const bodyLines = [
       `Name: ${name}`,
       `Company: ${(data.get('company') || '').toString().trim()}`,
-      `Email: ${mail}`,
-      `Format: ${v[0]}`,
-      `Chemistry: ${v[1]}`,
-      `Type: ${v[2]}`,
-      `Volume: ${v[3]}`,
-      '',
-      (data.get('message') || '').toString().trim()
-    ].join('\n');
+      `Email: ${mail}`
+    ];
+    if (!hasSpecBlock) {
+      bodyLines.push(
+        `Format: ${v[0]}`,
+        `Chemistry: ${v[1]}`,
+        `Type: ${v[2]}`,
+        `Volume: ${v[3]}`
+      );
+      if (packConfig) bodyLines.push(`Pack target: ${packConfig}`);
+    }
+    if (msgText) bodyLines.push('', msgText);
+    const body = bodyLines.join('\n');
     const subject = `Cell enquiry — ${v[0]} ${v[1]} · ${name}`;
     const mailto = `${base}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
@@ -489,8 +510,7 @@
   picker.addEventListener('change', render);
   render();
 
-  // 从产品页 URL 预填 brief（format / chem / type / config）
-  const q = new URLSearchParams(window.location.search);
+  // 从产品页 URL 预填 brief（format / chem / type / vol）
   const norm = (s) => (s || '').toLowerCase().replace(/\([^)]*\)/g, '').replace(/\btype\b/g, '').replace(/\s+/g, '').trim();
   const setRadio = (name, val) => {
     const want = norm(val);
@@ -505,10 +525,4 @@
   setRadio('chem', q.get('chem'));
   setRadio('type', q.get('type'));
   setRadio('vol', q.get('vol'));
-  const packConfig = (q.get('config') || '').trim();
-  if (packConfig && message) {
-    const base = message.value.trim();
-    message.value = (base ? base + '\n\n' : '') + 'Pack target: ' + packConfig;
-    last = message.value;
-  }
 })();
