@@ -85,7 +85,7 @@
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
         </a>
         <a class="btn btn--sm" href="products.html#selector">Cell selector &amp; pack estimator</a>
-        <a class="btn btn--quiet btn--sm" href="contact.html">Request samples</a>
+        <a class="btn btn--quiet btn--sm" href="contact.html?format=18650&amp;chem=LFP&amp;type=Capacity&amp;vol=Samples%20first#builder">Request samples</a>
       </div>
       <div class="hero__foot">
         <p class="hero__note" data-reveal style="--d:280ms">LFP and NCM cells in 18650 and 26650 — capacity, 10C high-rate, high-temperature and low-temperature builds — with custom packs assembled on the same site.</p>
@@ -275,6 +275,63 @@
     </div>
   </section>
 
+  <!-- 应用场景 -->
+  <section class="section" id="apps" aria-label="Applications">
+    <div class="section__inner">
+      <div class="section__head">
+        <div>
+          <p class="mono">Field duty</p>
+          <h2 style="margin-top:18px">Built for the <em>application.</em></h2>
+        </div>
+        <div>
+          <p class="lede">One cell line, six pack families. Tell us the duty and the format, chemistry, BMS and enclosure follow from it.</p>
+          <a class="scene__link" href="products.html#applications">See the full application map
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="apps">
+        <a class="app" href="products.html#applications" data-reveal>
+          <span class="app__icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.6a4 4 0 0 0-2.4 7.2c.5.4.8 1 .8 1.6v.6h3.2v-.6c0-.6.3-1.2.8-1.6A4 4 0 0 0 8 2.6Z"/><path d="M6.6 14.2h2.8"/></svg></span>
+          <h3>Lighting &amp; standby</h3>
+          <p>Portable, emergency and outdoor lighting that needs steady capacity across long rests.</p>
+          <span class="app__tag">Capacity · 18650</span>
+        </a>
+        <a class="app" href="products/high-rate.html" data-reveal style="--d:70ms">
+          <span class="app__icon"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.4" y="5.4" width="9.2" height="7" rx="1.6"/><path d="M8 3v2.4M8 12.4V14M1.8 8v2.4M14.2 8v2.4"/><circle cx="6.2" cy="8.9" r=".7" fill="currentColor" stroke="none"/><circle cx="9.8" cy="8.9" r=".7" fill="currentColor" stroke="none"/></svg></span>
+          <h3>Robotics &amp; AGV</h3>
+          <p>Traction packs that take 10C bursts and fast charging without heat build-up.</p>
+          <span class="app__tag">High-rate · 26650 LFP</span>
+        </a>
+        <a class="app" href="products.html#packs" data-reveal style="--d:140ms">
+          <span class="app__icon"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="11" r="2.5"/><circle cx="12" cy="11" r="2.5"/><path d="M4 11l2.4-5h4.2M8.6 6l3.4 5M6.4 6h4"/></svg></span>
+          <h3>Light mobility</h3>
+          <p>E-bike, scooter and cart packs sized around enclosure space and range targets.</p>
+          <span class="app__tag">Pack · 18650 / 26650</span>
+        </a>
+        <a class="app" href="products/capacity.html" data-reveal>
+          <span class="app__icon"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="5" width="10.4" height="6" rx="1.4"/><path d="M14.2 7v2"/><path d="M4.4 8h3.4M8.2 6.4 6 8.2h2.6L6.4 10"/></svg></span>
+          <h3>Storage &amp; backup</h3>
+          <p>Small ESS and telecom backup built on LFP cycle life and low self-discharge.</p>
+          <span class="app__tag">Capacity · LFP</span>
+        </a>
+        <a class="app" href="products.html#packs" data-reveal style="--d:70ms">
+          <span class="app__icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.8 8h2.4l1.4-3.6L8 11.4l1.5-3.4h4.7"/></svg></span>
+          <h3>Medical devices</h3>
+          <p>Packs with in-house BMS firmware and IEC 60601 documentation per project.</p>
+          <span class="app__tag">Pack · IEC 60601</span>
+        </a>
+        <a class="app" href="products/high-temperature.html" data-reveal style="--d:140ms">
+          <span class="app__icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 9.4 3.4 6.2c.2-.5.7-.8 1.2-.8h6.8c.5 0 1 .3 1.2.8l1.2 3.2"/><path d="M2 9.4h12v2.5H2z"/><circle cx="4.6" cy="11.9" r="1.1"/><circle cx="11.4" cy="11.9" r="1.1"/></svg></span>
+          <h3>Connected vehicles</h3>
+          <p>High-temperature tolerance for cabin-mounted and under-hood pack positions.</p>
+          <span class="app__tag">High-temp · 18650</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- 工程札记精选 -->
   <section class="section section--alt" aria-label="Technical notes">
     <div class="section__inner">
@@ -309,6 +366,68 @@
           <p>Comparing cycle life, thermal margin and energy density per kilogram for your pack.</p>
           <span class="home-note__more">6 min read →</span>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 订购路径 + 认证 -->
+  <section class="section section--alt" id="how" aria-label="How to start">
+    <div class="section__inner">
+      <div class="section__head">
+        <div>
+          <p class="mono">From first message to series</p>
+          <h2 style="margin-top:18px">Three <em>steps.</em></h2>
+        </div>
+        <div>
+          <p class="lede">Most programmes start with one message and one sample lot — no long form, no gatekeeping.</p>
+          <a class="scene__link" href="contact.html#builder">Start a brief
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="start">
+        <div class="steps">
+          <div class="step" data-reveal>
+            <span class="step__no">01</span>
+            <div>
+              <h3>Profile</h3>
+              <p>Format, chemistry, duty cycle and expected volume. A paragraph is enough to start.</p>
+            </div>
+          </div>
+          <div class="step" data-reveal style="--d:80ms">
+            <span class="step__no">02</span>
+            <div>
+              <h3>Sample</h3>
+              <p>Cells drawn from series production, shipped with the matching test report and datasheet.</p>
+            </div>
+          </div>
+          <div class="step" data-reveal style="--d:160ms">
+            <span class="step__no">03</span>
+            <div>
+              <h3>Series</h3>
+              <p>MOQ and lead time quoted per model, with the lot's QC record attached to every shipment.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="certs" data-reveal style="--d:120ms">
+          <p class="certs__label">Documentation on file</p>
+          <div class="certs__grid">
+            <span class="cert-chip">UL1642</span>
+            <span class="cert-chip">UN38.3</span>
+            <span class="cert-chip">IEC 62133</span>
+            <span class="cert-chip">IEC 60601</span>
+            <span class="cert-chip">CE</span>
+            <span class="cert-chip">TÜV</span>
+            <span class="cert-chip">SGS</span>
+            <span class="cert-chip">IP65</span>
+          </div>
+          <p>Test reports and attestations are issued per model — request the current copy with any quotation.</p>
+          <a class="scene__link" href="about.html#record" style="margin-top:16px">Compliance record
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+          </a>
+        </aside>
       </div>
     </div>
   </section>
