@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>18650 &amp; 26650 Cells — LFP, NMC, Full-Tab, Wide-Temp | JGNE</title>
-<meta name="description" content="18650 and 26650 cells in LiFePO4 and NMC, plus full-tab 20C and 75°C wide-temperature types. UL1642, UN38.3 and CB certified. Samples and datasheets on request.">
+<meta name="description" content="18650 and 26650 cells in LiFePO4, 18650 cells in NMC, plus full-tab 20C and 75°C wide-temperature types. UL1642, UN38.3 and CB certified. Samples and datasheets on request.">
 <link rel="canonical" href="https://jgnepower.com/products.html">
 <meta name="theme-color" content="#0C1218">
 <meta property="og:type" content="website">
@@ -116,7 +116,7 @@
           <p>Energy-first. Runtime per charge sets the design.</p>
           <dl>
             <div><dt>Formats</dt><dd>18650 · 26650</dd></div>
-            <div><dt>Chemistry</dt><dd>LFP · NCM</dd></div>
+            <div><dt>Chemistry</dt><dd>LFP · NCM (18650)</dd></div>
             <div><dt>Typical use</dt><dd>Lighting · storage · standby</dd></div>
           </dl>
           <a class="type__more" href="products/capacity.html">Capacity builds
@@ -150,7 +150,7 @@
           <p>Heat-tolerant. High ambient, no active cooling.</p>
           <dl>
             <div><dt>Formats</dt><dd>18650 · 26650</dd></div>
-            <div><dt>Chemistry</dt><dd>LFP · NCM</dd></div>
+            <div><dt>Chemistry</dt><dd>LFP · NCM (18650)</dd></div>
             <div><dt>Typical use</dt><dd>Outdoor · vehicle · industrial</dd></div>
           </dl>
           <a class="type__more" href="products/high-temperature.html">High-temperature builds
@@ -319,8 +319,8 @@
           <p class="spec__code"><span>B</span>26650</p>
           <dl>
             <div><dt>Dimensions</dt><dd>Ø26 × 65 mm</dd></div>
-            <div><dt>Chemistry</dt><dd>LFP · NCM</dd></div>
-            <div><dt>Nominal voltage</dt><dd>3.2 V LFP · 3.6 V NCM class</dd></div>
+            <div><dt>Chemistry</dt><dd>LFP</dd></div>
+            <div><dt>Nominal voltage</dt><dd>3.2 V LFP</dd></div>
             <div><dt>Capacity</dt><dd>Per model · quoted</dd></div>
             <div><dt>High rate</dt><dd>10C · LFP</dd></div>
             <div><dt>Temperature</dt><dd>Std · high · low</dd></div>
@@ -443,11 +443,11 @@
               <td>UL1642 · UN38.3 · CE · TÜV</td>
               <td><a class="spec-table__cta" href="contact.html?tab=cell&amp;format=18650&amp;chem=LFP&amp;type=High-temperature%20type#builder">Enquire →</a></td>
             </tr>
-            <tr data-tags="26650 LFP NCM">
+            <tr data-tags="26650 LFP">
               <td class="spec-table__model">26650 · High-Temp</td>
               <td>Ø26 × 65 mm</td>
-              <td>LFP · NCM</td>
-              <td>3.2 / 3.6 V</td>
+              <td>LFP</td>
+              <td>3.2 V</td>
               <td><span class="spec-badge">Passive outdoor packs</span></td>
               <td>UL1642 · UN38.3 · CE · TÜV</td>
               <td><a class="spec-table__cta" href="contact.html?tab=cell&amp;format=26650&amp;chem=LFP&amp;type=High-temperature%20type#builder">Enquire →</a></td>
@@ -540,7 +540,7 @@
       <div class="app-detail" aria-live="polite">
         <div>
           <p class="mono" id="app-d-eyebrow">Recommended duty · Lighting</p>
-          <h3 class="app-detail__title" id="app-d-title">Capacity-first 18650 / 26650 LFP or NCM</h3>
+          <h3 class="app-detail__title" id="app-d-title">Capacity-first LFP, or 18650 NCM</h3>
           <p class="app-detail__desc" id="app-d-desc">Built for sustained runtime and stable discharge curves in portable, emergency and industrial high-drain lighting fixtures.</p>
           <div style="margin-top:18px">
             <a class="btn btn--primary btn--sm" id="app-d-cta" href="contact.html?tab=pack&amp;config=Lighting%20pack%20(18650%20%2F%2026650%20Capacity)#builder">Enquire for Lighting
@@ -550,7 +550,7 @@
         </div>
         <div class="app-detail__specs">
           <div><span>Cell platform</span><strong id="app-d-cell">18650 / 26650 Capacity</strong></div>
-          <div><span>Chemistry</span><strong id="app-d-chem">LFP · NCM</strong></div>
+          <div><span>Chemistry</span><strong id="app-d-chem">LFP · NCM (18650)</strong></div>
           <div><span>Pack options</span><strong id="app-d-pack">Custom BMS · compact holder</strong></div>
           <div><span>Compliance</span><strong id="app-d-cert">UL1642 · UN38.3 · IEC 62133</strong></div>
         </div>
@@ -653,7 +653,7 @@
     {
       "@type": "Product",
       "name": "26650 cylindrical lithium cell",
-      "description": "LFP and NCM cylindrical cell, Ø26 × 65 mm, in capacity, 10C LFP high-rate and high-temperature types; low-temperature on request.",
+      "description": "LFP cylindrical cell, Ø26 × 65 mm, in capacity, 10C high-rate and high-temperature types; low-temperature on request.",
       "brand": { "@type": "Brand", "name": "JGNE Power" },
       "manufacturer": { "@type": "Organization", "name": "JGNE Power" }
     }
@@ -720,10 +720,28 @@
     }
   };
 
+  /* Availability: high-rate is LFP only; NCM is built in the 18650 can only */
+  const chipGroups = {};
+  document.querySelectorAll('[data-sel-group]').forEach(g => { chipGroups[g.dataset.selGroup] = g; });
+
+  const syncSelectorChips = () => {
+    if (state.duty === 'high-rate' && state.chem === 'NCM') state.chem = 'auto';
+    const chem = state.chem === 'auto' ? dutyMeta[state.duty].defaultChem : state.chem;
+    if (chem === 'NCM' && state.format === '26650') state.format = 'auto';
+
+    chipGroups.chem.querySelector('[data-val="NCM"]').disabled = state.duty === 'high-rate';
+    chipGroups.format.querySelector('[data-val="26650"]').disabled = chem === 'NCM';
+    Object.keys(chipGroups).forEach(key => {
+      chipGroups[key].querySelectorAll('.chip-btn').forEach(b => b.classList.toggle('is-active', b.dataset.val === state[key]));
+    });
+  };
+
   const renderSelector = () => {
+    syncSelectorChips();
     const m = dutyMeta[state.duty];
     const chem = state.chem === 'auto' ? m.defaultChem : state.chem;
-    const fmt = state.format === 'auto' ? m.defaultFmt : state.format;
+    let fmt = state.format === 'auto' ? m.defaultFmt : state.format;
+    if (chem === 'NCM') fmt = '18650';
     const volt = chem === 'LFP' ? '3.2 V nominal (LFP)' : '3.6 V nominal (NCM)';
     const dim = fmt === '18650' ? 'Ø18 × 65 mm' : fmt === '26650' ? 'Ø26 × 65 mm' : 'Ø18 × 65 / Ø26 × 65 mm';
 
@@ -751,7 +769,6 @@
       const btn = e.target.closest('.chip-btn');
       if (!btn) return;
       state[key] = btn.dataset.val;
-      group.querySelectorAll('.chip-btn').forEach(b => b.classList.toggle('is-active', b === btn));
       renderSelector();
     });
   });
@@ -760,7 +777,7 @@
   /* Pack estimator logic */
   const cellSpecs = {
     LFP: { '18650': { v: 3.2, ah: 1.8, g: 43 }, '26650': { v: 3.2, ah: 3.8, g: 88 } },
-    NCM: { '18650': { v: 3.6, ah: 2.6, g: 46 }, '26650': { v: 3.6, ah: 5.0, g: 94 } }
+    NCM: { '18650': { v: 3.6, ah: 2.6, g: 46 } }
   };
   const vIn = document.getElementById('pack-v');
   const whIn = document.getElementById('pack-wh');
@@ -771,6 +788,9 @@
     const targetV = Math.max(3, Math.min(120, Number(vIn.value) || 24));
     const targetWh = Math.max(20, Math.min(20000, Number(whIn.value) || 480));
     const chem = chemIn.value;
+    const opt26650 = fmtIn.querySelector('option[value="26650"]');
+    opt26650.disabled = chem === 'NCM';
+    if (opt26650.disabled && fmtIn.value === '26650') fmtIn.value = '18650';
     const fmt = fmtIn.value;
     const spec = cellSpecs[chem][fmt];
 
@@ -860,10 +880,10 @@
   const appData = {
     lighting: {
       label: 'Lighting',
-      title: 'Capacity-first 18650 / 26650 LFP or NCM',
+      title: 'Capacity-first LFP, or 18650 NCM',
       desc: 'Built for sustained runtime and stable discharge curves in portable, emergency and industrial high-drain lighting fixtures.',
       cell: '18650 / 26650 Capacity',
-      chem: 'LFP · NCM',
+      chem: 'LFP · NCM (18650)',
       pack: 'Custom BMS · compact holder',
       cert: 'UL1642 · UN38.3 · IEC 62133',
       config: 'Lighting pack (18650 / 26650 Capacity)'
@@ -892,8 +912,8 @@
       label: 'Light mobility',
       title: 'Balanced energy & discharge for e-bike, scooter & LEV',
       desc: 'Matched 18650 or 26650 strings engineered for hill-climb peak current, thermal stability and long-term pack balance.',
-      cell: '18650 / 26650 NCM or LFP',
-      chem: 'NCM · LFP',
+      cell: '18650 NCM · 18650 / 26650 LFP',
+      chem: 'NCM (18650) · LFP',
       pack: 'Smart BMS · shock-damped enclosure',
       cert: 'UN38.3 · IEC 62133 · CE',
       config: 'Light mobility LEV pack (18650 / 26650)'
@@ -913,7 +933,7 @@
       title: 'Traceable cells & IEC 60601 compliant packs',
       desc: 'Single-site powder-to-pack quality record with full incoming/formation data, redundant BMS protection and medical compliance.',
       cell: '18650 / 26650 Matched lot',
-      chem: 'LFP · NCM',
+      chem: 'LFP · NCM (18650)',
       pack: 'Redundant BMS · SMBus / I2C',
       cert: 'IEC 60601 · IEC 62133 · UL1642',
       config: 'Medical device pack (IEC 60601 compliant)'

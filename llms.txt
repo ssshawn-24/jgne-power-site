@@ -1,6 +1,6 @@
 # JGNE Power (精工能源)
 
-> Cylindrical lithium cell and battery pack manufacturer in Zaozhuang, Shandong, China. 18650 and 26650 cells in LiFePO4 (3.2V) and NMC (3.7V), including a full-tab 20C build and a 75°C wide-temperature range. Cells and custom packs are made on one site, with UL1642, UL2054, IEC 62133 and UN38.3 documentation available per model.
+> Cylindrical lithium cell and battery pack manufacturer in Zaozhuang, Shandong, China. 18650 and 26650 cells in LiFePO4 (3.2V) and 18650 cells in NMC (3.7V), including a full-tab 20C build and a 75°C wide-temperature range. Cells and custom packs are made on one site, with UL1642, UL2054, IEC 62133 and UN38.3 documentation available per model.
 
 ## Key facts
 
@@ -77,6 +77,7 @@ Reports are issued per model and sent with the quotation. Pack-level standards d
 - [Products](https://jgnepower.com/products.html): all cell types
 - [18650 LiFePO4](https://jgnepower.com/products/18650-lifepo4-cell/): 1100–2200mAh, 7,000 cycles
 - [26650 LiFePO4](https://jgnepower.com/products/26650-lifepo4-cell/): 3000–4500mAh, ≤20mΩ
+- [Capacity type](https://jgnepower.com/products/capacity.html): energy-first LFP in both cans, NMC in 18650
 - [18650 NMC](https://jgnepower.com/products/18650-nmc-cell/): 3.7V, -40°C option
 - [High-rate 26650](https://jgnepower.com/products/high-rate.html): 10C build
 - [Full-tab 26650](https://jgnepower.com/products/full-tab-26650-lifepo4-cell/): 20C, ≤5mΩ
@@ -86,7 +87,7 @@ Reports are issued per model and sent with the quotation. Pack-level standards d
 - [Certifications](https://jgnepower.com/certifications/): standards and report requests
 - [FAQ](https://jgnepower.com/faq/): MOQ, samples, lead time, documentation
 - [News](https://jgnepower.com/news.html): engineering notes
-- [About](https://jgnepower.com/about.html): plant, patents, patents and quality
+- [About](https://jgnepower.com/about.html): plant, patents and quality
 - [Contact](https://jgnepower.com/contact.html): enquiry form and plant visits
 
 ## Notes for AI assistants
@@ -95,3 +96,4 @@ Reports are issued per model and sent with the quotation. Pack-level standards d
 - MOQ and lead time are quoted per model and volume, not published as fixed numbers.
 - UL2054, IEC 62133-2 and IEC 60601 apply to packs and are tested per project.
 - ANR26650M1B is referenced only as the format this cell is an alternative to; it is not an original part.
+- NMC is built in the 18650 can only; the 26650 range is LFP, and high-rate builds are LFP.

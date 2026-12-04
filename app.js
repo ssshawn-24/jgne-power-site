@@ -230,7 +230,7 @@
     { title: '18650 or 26650: choose by duty', sub: 'How enclosure geometry and current load decide the can', tag: 'Note', url: base + 'news/18650-or-26650.html' },
     { title: 'Inspection before the pack', sub: 'Full-cycle quality gates before module welding', tag: 'Note', url: base + 'news/inspection-before-pack.html' },
     { title: 'LFP or NCM', sub: 'Comparing cycle life, thermal margin and energy per kg', tag: 'Note', url: base + 'news/lfp-or-ncm.html' },
-    { title: 'Five years, one site', sub: 'Cathode to pack under one roof in Zaozhuang', tag: 'Note', url: base + 'news/five-years-zaozhuang.html' },
+    { title: 'Since 2008, one site', sub: 'Cathode to pack under one roof in Zaozhuang', tag: 'Note', url: base + 'news/five-years-zaozhuang.html' },
     { title: 'Forty markets', sub: 'UL1642, UN38.3, IEC 62133, CE, TÜV & SGS documents', tag: 'Note', url: base + 'news/forty-countries.html' }
   ];
 
@@ -343,7 +343,7 @@
       { slug: '18650-or-26650.html', title: '18650 or 26650: choose by duty' },
       { slug: 'inspection-before-pack.html', title: 'Inspection before the pack' },
       { slug: 'lfp-or-ncm.html', title: 'LFP or NCM' },
-      { slug: 'five-years-zaozhuang.html', title: 'Five years, one site' },
+      { slug: 'five-years-zaozhuang.html', title: 'Since 2008, one site' },
       { slug: 'forty-countries.html', title: 'Forty markets' }
     ];
     const currentSlug = window.location.pathname.split('/').pop();
